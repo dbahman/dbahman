@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pathway - Gap Year to ER Doctor</title>
+    <style>
+        /* Reset all default browser styles to ensure consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Main body styling with beautiful purple gradient background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Container that holds the entire presentation */
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Individual slide styling - hidden by default */
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            overflow-y: auto;
+        }
+
+        /* Show the active slide */
+        .slide.active {
+            display: flex;
+        }
+
+        /* Slide entrance animation - slides in from right */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Header section at top of each slide */
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Main title styling with purple color */
+        .slide-title {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* Subtitle styling with darker purple */
+        .slide-subtitle {
+            font-size: 1.5em;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        /* H2 headings on slides with purple color and bottom border */
+        .slide h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        /* Content wrapper for text and images side by side */
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+        }
+
+        /* Text content area on left side */
+        .text-content {
+            flex: 1;
+        }
+
+        /* Image/emoji content area on right side */
+        .image-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Large emoji icons with floating animation */
+        .emoji-icon {
+            font-size: 15em;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Floating animation makes emojis go up and down */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Remove default list styling */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* List item styling with custom checkmark bullet */
+        li {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Custom checkmark bullet before each list item */
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        /* Paragraph styling */
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Bold text emphasis */
+        strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        /* Info box with gradient background for highlighting important content */
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Info box heading */
+        .info-box h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        /* Stats grid for displaying statistics in 2 columns */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        /* Individual stat box */
+        .stat-box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        /* Stat box hover effect - lifts up */
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Large number in stat box */
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Warning/concern box with red gradient */
+        .warning-box {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #7f1d1d;
+        }
+
+        /* Timeline container for displaying chronological events */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        /* Individual timeline item */
+        .timeline-item {
+            background: #f0f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        /* Timeline item hover effect - moves right */
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Timeline year label */
+        .timeline-year {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        /* Skills grid for displaying skills in 2 columns */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        /* Individual skill item box */
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* Skill item hover effect - lifts up and scales */
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Key points grid for summary slide */
+        .key-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* Individual key point box with pulsing animation */
+        .key-point {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Pulse animation - grows and shrinks slightly */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Title slide specific styling - centered */
+        .title-slide {
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Large emoji for title slide */
+        .title-emoji {
+            font-size: 8em;
+            margin: 20px 0;
+        }
+
+        /* Placeholder for images that user will replace */
+        .slide-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        /* Image hover effect - scales up */
+        .slide-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation buttons container at bottom center */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        /* Button styling for navigation and fullscreen */
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            color: #667eea;
+        }
+
+        /* Button hover effect - lifts up */
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Disabled button styling */
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Fullscreen button positioned at top left */
+        .fullscreen-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 101;
+        }
+
+        /* Navigate to main page button positioned at bottom left */
+        .nav-main-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 101;
+        }
+
+        /* Exit fullscreen button at bottom right */
+        .exit-fullscreen-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            font-size: 0.9em;
+            background: rgba(255,255,255,0.9);
+            z-index: 101;
+        }
+
+        /* Slide counter showing current slide number */
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 25px;
+                height: 90vh;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .stats-grid,
+            .skills-grid,
+            .key-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-title {
+                font-size: 2.2em;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            .emoji-icon {
+                font-size: 8em;
+            }
+        }
+
+        /* Print styles - hide navigation when printing */
+        @media print {
+            .navigation, 
+            .slide-counter,
+            .fullscreen-btn,
+            .nav-main-btn,
+            .exit-fullscreen-btn { 
+                display: none; 
+            }
+            
+            .slide { 
+                page-break-after: always;
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SLIDE 1: Title Slide -->
+        <div class="slide active title-slide">
+            <div class="slide-header">
+                <h1 class="slide-title">My Pathway | Gap Yeas After High School</h1>
+                <p class="slide-subtitle">From Canadian Armed Forces Medic to Emergency Room Doctor</p>
+                <div class="title-emoji">🪖🩺🚑</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Why I'm Taking a Gap Year -->
+        <div class="slide">
+            <h2>Why I'm Taking a Gap Year</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+<li>Interest & Gaining real emergency medical experience before university <a href="explain-pathway.html" style="color: rgb(74, 245, 1); text-decoration: underline; font-size: 0.9em;">more info</a></li>
+                        <li>Save $120,000-$140,000 to graduate debt-free <a href="explain-earnings.html" style="color: rgb(74, 245, 1); text-decoration: underline; font-size: 0.9em;">more info</a></li>
+                        <li>An interest in serving this country and repaying my debt to this land.</li>
+                        <li>Build discipline, leadership, and resilience</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 1.3em; color: #ff0000; font-weight: bold;">💡 This isn't a break - it's a strategic investment in my future!</p>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">🎯💪</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Plan During Gap Year -->
+        <div class="slide">
+            <h2>My Plan During the Gap Year</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Join Canadian Armed Forces as Medical Technician (Medic)</li>
+                        <li>Complete 10 weeks Basic Military Qualification training</li>
+                        <li>Train as Primary Care Paramedic at CFB Borden, Ontario</li>
+                        <li>Serve for 3 years providing emergency medical care</li>
+                        <li>Building stronger body</li>
+                        <li>Building stronger profile</li>
+                        <li>Learning things before getting inro Medschool</li>
+                        <li>Healthy mental. (Exercise & Fitness)</li>
+                    </ul>
+                    <h5 style="color: #ff0000;">And Maybe More..</h5>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h3>📅 Timeline:</h3>
+                        <p style="color: white; font-size: 1.1em; margin-top: 10px;">2026-2029: Full-time CAF Medical Technician service across Canada</p>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">🪖🩺</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: What I'll Develop -->
+        <div class="slide">
+            <h2>Skills & Experience I'll Develop</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Emergency trauma care and patient stabilization</li>
+                        <li>High-pressure decision making in critical situations</li>
+                        <li>Leadership skills and teamwork in challenging environments</li>
+                        <li>Medical knowledge: anatomy, physiology, pharmacology</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">🧠⚡</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Financial Benefits -->
+        <div class="slide">
+            <h2>Financial Plan</h2>
+            <div class="info-box">
+                <h3>💰 3-Year Earnings:</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-number">$62,000-$70,000</span>
+                        <span>Year 1 Total</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">$92,000</span>
+                        <span>Year 2 Total</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">$135,000-$150,000</span>
+                        <span>Total Net Savings</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">$0</span>
+                        <span>Student Debt</span>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <div class="emoji-icon" style="font-size: 8em;">💵✅</div>
+            </div>
+        </div>
+        <!-- SLIDE 6: Plan One Year After -->
+        <div class="slide">
+            <h2>First Plan Year After Gap Year</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Start Bachelor of Science in Biology at KPU</li>
+                        <li>Focus on medical school prerequisites</li>
+                        <li>Maintain high GPA (3.8+) for med school</li>
+                        <li>Volunteer at hospitals and conduct research</li>
+                    </ul>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h3>🎓 University Plan:</h3>
+                        <p style="color: white; margin-top: 10px;">Fall 2029-2033: KPU Biology → Medical School Applications</p>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">📚🎓</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Long Term Plan -->
+        <div class="slide">
+            <h2>Long Term Plan: ER Doctor</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>2026-2029: CAF Medical Technician (3 years)</li>
+                        <li>2029-2033: KPU Bachelor of Science (4 years)</li>
+                        <li>2033-2037: Medical School MD degree (4 years)</li>
+                        <li>2037-2040: Emergency Medicine Residency (3 years)</li>
+                        <li>2040+: Licensed Emergency Room Doctor 🎉</li>
+                    </ul>
+                    <br>
+                    <h5 style="color: #ff0000;">* NOT EASY AS LISTED</h5>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">🏥🚑</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: How Gap Year Supports Long Term Plan -->
+        <div class="slide">
+            <h2>How Gap Year Supports My Goals</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Medical experience strengthens med school applications</li>
+                        <li>building strong profile for medical school</li>
+                        <li>Financial freedom allows 100% focus on academics</li>
+                        <li>Military discipline prepares me for medical school rigor</li>
+                        <li>Emergency care experience directly aligns with ER medicine</li>
+                        <li>Getting ready for medical school in any shape. (Financially, skilled, expereinced & learned things before medical school</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 1.3em; color: #764ba2; font-weight: bold;">🎯 This gap year is a strategic accelerator, not a delay!</p>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">🔗✨</div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Canadian Armed Force Medic General Requirements -->
+        <div class="slide">
+            <h2>Canadian Armed Force Medic General Requirements</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Canadian citizenship/permanent resident: Yes</li>
+                        <li>Required minimum age: 16+</li>
+                        <li>Educational requirements: Grade 10+ OR Sec IV+ or equalive</li>
+                        <li>Pass fitness tests</li>
+                        <li>Pass medical (clear history, good vision/hearing) tests</li>
+                        <li>Passbackground checks</li>
+                        <li>Either possess a provincial Paramedic license/diploma for Direct Entry or enroll in a subsidized training plan (NCMSTEP) to get it while serving</li>
+                        <li>focusing on strong academic and physical readiness tests</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 1.3em; color: #764ba2; font-weight: bold;">✅ For further info please click <a href="https://forces.ca/en/career/combat-medic/">CAF medic general reaquirements</a></p>
+                    <h5 style="color: #ff0000;">Attention:</h5><h5>According to CAF, even if someone does not met basic general requirements, they can contact CAF and there is still chance of joining CAF.</h5>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">⚠️➡️✅</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Potential Concerns -->
+        <div class="slide">
+            <h2>Potential Concerns & Solutions</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li>Concern: Delayed education → Solution: More mature, focused student</li>
+                        <li>Concern: Academic rust → Solution: Medical training keeps mind sharp</li>
+                        <li>Concern: Military commitment → Solution: Planned 3-year timeline</li>
+                        <li>Concern: Physical demands → Solution: Test of commitment to ER medicine</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 1.3em; color: #764ba2; font-weight: bold;">✅ Every concern has a solution - benefits outweigh risks!</p>
+                </div>
+                <div class="image-content">
+                    <div class="emoji-icon">⚠️➡️✅</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Summary -->
+        <div class="slide">
+            <h2>My Strategic Path Forward</h2>
+            <div class="key-points">
+                <div class="key-point">3 Years CAF Service 🪖</div>
+                <div class="key-point">$135,000-$150,000Saved 💰</div>
+                <div class="key-point">KPU Biology Degree 🎓</div>
+                <div class="key-point">ER Doctor Career 🏥</div>
+                <div class="key-point">14 years of fun life. (2026-2040)</div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <div style="font-size: 6em;">🚑 Ready to Serve. Ready to Learn. Ready to Save Lives! 🚑</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide counter showing position -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+    </div>
+
+    <!-- Fullscreen button at top left -->
+    <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">🖥️ Full Screen</button>
+    
+    <!-- Navigate to main page button below fullscreen -->
+    <button class="nav-main-btn" onclick="window.location.href='Dariush.html'">🏠 Navigate to main page</button>
+    
+    <button class="exit-fullscreen-btn" id="exitFullscreenBtn" onclick="exitFullscreen()" style="display: none;">✕ Exit Full Screen</button>
+
+    <!-- Navigation buttons at bottom -->
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        // Track current slide index
+        let currentSlide = 0;
+        
+        // Get all slide elements
+        const slides = document.querySelectorAll('.slide');
+        
+        // Total number of slides
+        const totalSlides = slides.length;
+
+        // Update the slide counter display
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        // Function to display a specific slide
+        function showSlide(n) {
+            // Hide current slide
+            slides[currentSlide].classList.remove('active');
+            
+            // Calculate new slide index
+            currentSlide = (n + totalSlides) % totalSlides;
+            
+            // Show new slide
+            slides[currentSlide].classList.add('active');
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // Enable/disable navigation buttons at boundaries
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Function to change slide by direction
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation with arrow keys
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Function to enter fullscreen mode
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+            document.getElementById('fullscreenBtn').style.display = 'none';
+            document.getElementById('exitFullscreenBtn').style.display = 'block';
+        }
+
+        // Function to exit fullscreen mode
+        function exitFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+            document.getElementById('fullscreenBtn').style.display = 'block';
+            document.getElementById('exitFullscreenBtn').style.display = 'none';
+        }
+
+        // Detect fullscreen changes
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                document.getElementById('fullscreenBtn').style.display = 'block';
+                document.getElementById('exitFullscreenBtn').style.display = 'none';
+            }
+        });
+
+        // Detect webkit fullscreen changes
+        document.addEventListener('webkitfullscreenchange', () => {
+            if (!document.webkitFullscreenElement) {
+                document.getElementById('fullscreenBtn').style.display = 'block';
+                document.getElementById('exitFullscreenBtn').style.display = 'none';
+            }
+        });
+
+        // Initialize by showing first slide
+        showSlide(0);
+    </script>
+</body>
+</html>

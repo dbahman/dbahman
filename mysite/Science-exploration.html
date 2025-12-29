@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Exploration |</title>
+  <style>
+    :root {
+      --bio: #7cffcb;
+      --chem: #b388ff;
+      --physics: #ff8a65;
+      --code: #00d8ff;
+      --law: #ffd700;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(15, 12, 41, 0.85), rgba(48, 43, 99, 0.9)), url('gieve.jpg') center/cover fixed no-repeat;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeIn 1.5s ease-out;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-container {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 216, 255, 0.3);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .profile-container:hover .profile-img {
+      transform: scale(1.1);
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin: 10px 0;
+      background: linear-gradient(90deg, #00d8ff, #b388ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(0, 216, 255, 0.3);
+    }
+
+    .persian {
+      font-size: 3.5rem;
+      color: gold;
+      margin: 10px 0;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    .video-wrapper {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .video-wrapper video {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .science-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .science-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .science-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .bio { border-top: 5px solid var(--bio); }
+    .chem { border-top: 5px solid var(--chem); }
+    .physics { border-top: 5px solid var(--physics); }
+    .code { border-top: 5px solid var(--code); }
+    .law { border-top: 5px solid var(--law); }
+
+    .card-title {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .bio .card-title { color: var(--bio); }
+    .chem .card-title { color: var(--chem); }
+    .physics .card-title { color: var(--physics); }
+    .code .card-title { color: var(--code); }
+    .law .card-title { color: var(--law); }
+
+    .card-content {
+      line-height: 1.8;
+      opacity: 0.9;
+    }
+
+    .floating {
+      position: absolute;
+      opacity: 0.1;
+      z-index: -1;
+      animation: float 15s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(100px, -100vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      padding: 20px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      .persian { font-size: 2.2rem; }
+      .subtitle { font-size: 1.2rem; }
+      .profile-container {
+        width: 120px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating elements -->
+  <div class="floating" style="top:10%; left:5%; font-size:3rem;">⚛️</div>
+  <div class="floating" style="top:30%; left:80%; font-size:4rem;">🧬</div>
+  <div class="floating" style="top:70%; left:15%; font-size:5rem;">🔬</div>
+  <div class="floating" style="top:80%; left:70%; font-size:3.5rem;">💻</div>
+
+  <div class="container">
+    <header>
+      <div class="profile-container">
+        <img src="gieve.jpg" alt="Profile" class="profile-img" />
+      </div>
+      <h1>Science Exploration</h1>
+      <div class="persian">Dariush</div>
+      <div class="subtitle">Sciences i like the most (Page Not updated. stil working on). 👇⇩</div>
+    </header>
+
+    <!-- spacer section for scroll -->
+    <div style="height: 100vh; display: flex; justify-content: center; align-items: center; font-size: 2rem; text-shadow: 0 0 10px cyan;">
+    </div>
+
+    <!-- main content grid moved down -->
+    <div class="science-grid">
+      <div class="science-card bio">
+        <h2 class="card-title">Biology</h2>
+        <div class="card-content">
+          <p>The study of life :)</p>
+          <a href="biovideo.html" style="color: aqua; text-align: center;">Biology Video</a>
+        </div>
+      </div>
+
+      <div class="science-card chem">
+        <h2 class="card-title">Chemistry</h2>
+        <div class="card-content">
+          <p>The science of matter and its transformations...</p>
+        </div>
+      </div>
+
+      <div class="science-card code">
+        <h2 class="card-title">Computer Science</h2>
+        <div class="card-content">
+          <p>The study of computation, algorithms, and information processing...</p>
+        </div>
+      </div>
+
+      <div class="science-card law">
+        <h2 class="card-title">Law & Criminology</h2>
+        <div class="card-content">
+          <p>The study of legal systems, criminal behavior, and justice...</p>
+        </div>
+      </div>
+    </div>
+    <br>
+    <br>
+    
+    <button class="nav-main-btn" style="display: inline-block; padding: 15px 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 50px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 25px rgba(102, 126, 234, 0.6)'; this.style.background='linear-gradient(135deg, #764ba2 0%, #667eea 100%)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(102, 126, 234, 0.4)'; this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)';" onmousedown="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 3px 10px rgba(102, 126, 234, 0.5)';" onclick="window.location.href='Dariush.html'">🏠 Navigate to main page</button>
+    <footer>
+      <p>© February/1/2024 Science Exploration | Dariush</p>
+    </footer>
+  </div>
+</body>
+</html>

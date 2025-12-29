@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My 3-Year CAF Earnings Plan</title>
+    <style>
+        /* Reset all default browser styles to ensure consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Main body styling with background image and gradient overlay */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(15, 12, 41, 0.85), rgba(48, 43, 99, 0.9)), url('gieve.jpg') center/cover fixed no-repeat;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Container that holds the slide centered on screen */
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* The single slide styling */
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* H2 headings on slide with purple color and bottom border */
+        .slide h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        /* Content wrapper for text layout */
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex: 1;
+            margin-top: 10px;
+        }
+
+        /* Text content area */
+        .text-content {
+            flex: 1;
+        }
+
+        /* Remove default list styling */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* List item styling with custom checkmark bullet */
+        li {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Paragraph styling */
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Bold text emphasis */
+        strong {
+            color: #0400ff;
+            font-weight: 700;
+        }
+
+        /* Earnings box styling */
+        .earnings-box {
+            background: linear-gradient(135deg, #28d4e7 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .earnings-box h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Year breakdown styling */
+        .year-breakdown {
+            background: rgb(24, 214, 37);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #ffd700;
+        }
+
+        .year-breakdown h4 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .year-breakdown p {
+            color: white;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        /* Total savings box */
+        .total-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .total-box .amount {
+            font-size: 2.5em;
+            display: block;
+            margin: 15px 0;
+        }
+
+        /* Back button styling */
+        .back-button {
+            display: inline-block;
+            margin: 30px auto 0;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: fit-content;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        /* Floating emojis */
+        .floating {
+            position: fixed;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.3s ease-out;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(90deg); }
+            50% { transform: translate(-20px, 20px) rotate(180deg); }
+            75% { transform: translate(40px, 10px) rotate(270deg); }
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 25px;
+                height: 90vh;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            li {
+                font-size: 1.2em;
+            }
+
+            .back-button {
+                padding: 8px 25px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements -->
+    <div id="emoji-container"></div>
+
+    <div class="presentation-container">
+        <div class="slide">
+            <h2>My 3-Year CAF Earnings Breakdown 💵</h2>
+
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>
+                    According to the 
+                    <a href="https://forces.ca/en/career/combat-medic/" target="_blank">Canadian Armed Forces</a>, 
+                    compensation for Combat Medics (formerly Medical Technicians) is structured based on rank, training completion, and years of service.
+                    </p>
+
+                    <p>
+                    <strong>Initial Training (Private - Untrained):</strong> Upon enrollment, recruits start at the rank of Private (untrained) and earn <strong>$52,044 per year</strong> ($4,337/month) from day one during Basic Military Qualification and trade training.
+                    </p>
+
+                    <p>
+                    <strong>After Basic Training Completion:</strong> Pay increases to Private (Pay Increment 1) at <strong>$59,844 per year</strong> ($4,987/month), and continues to increase with time and training completion.
+                    </p>
+
+                    <p>
+                    <strong>Fully Qualified Combat Medic:</strong> After completing all training, qualified medics at Private (PI 2) earn <strong>$71,928 per year</strong> ($5,994/month), with potential advancement to Corporal rank earning <strong>$82,296-$88,044 per year</strong> ($6,858-$7,337/month).
+                    </p>
+
+                    <p>
+                    <strong>$50,000 Recruitment Allowance:</strong> Combat Medics and Paramedics are eligible for a total recruitment allowance of <strong>$50,000</strong>, paid in stages:
+                    </p>
+                    <ul style="list-style: none; padding-left: 20px; margin-bottom: 20px;">
+                        <li style="font-size: 1.2em; padding-left: 0; margin-bottom: 10px;">• $10,000 upon completion of basic training 💰</li>
+                        <li style="font-size: 1.2em; padding-left: 0; margin-bottom: 10px;">• $20,000 once qualified in the Combat Medic trade 💰</li>
+                        <li style="font-size: 1.2em; padding-left: 0; margin-bottom: 10px;">• $20,000 upon completion of six years of continuous service 💰</li>
+                    </ul>
+
+                    <div class="earnings-box">
+                        <h3>📊 3-Year Earnings Estimate (Based on Official CAF Pay Scales)</h3>
+                        
+                        <div class="year-breakdown">
+                            <h4>Year 1: Training & Starting Out</h4>
+                            <p>Base Salary: <strong>$52,044 - $59,844 CAD</strong></p>
+                            <p>Recruitment Allowance: <strong>+$10,000</strong> (upon Basic Training completion)</p>
+                            <p><strong>Total Year 1: ~$62,044 - $69,844 CAD</strong></p>
+                            <p>Status: Private completing Basic Military Qualification and beginning trade training</p>
+                        </div>
+
+                        <div class="year-breakdown">
+                            <h4>Year 2: Qualified Combat Medic</h4>
+                            <p>Base Salary: <strong>$71,928 CAD</strong> (Private PI 2)</p>
+                            <p>Recruitment Allowance: <strong>+$20,000</strong> (upon trade qualification)</p>
+                            <p><strong>Total Year 2: ~$91,928 CAD</strong></p>
+                            <p>Status: Fully qualified Combat Medic with Emergency Medical Responder credential</p>
+                        </div>
+
+                        <div class="year-breakdown">
+                            <h4>Year 3: Experienced Combat Medic</h4>
+                            <p>Base Salary: <strong>$82,296+ CAD</strong> (Corporal rank)</p>
+                            <p><strong>Total Year 3: ~$82,296 CAD</strong></p>
+                            <p>Status: Experienced Combat Medic with potential promotion to Corporal and field allowances</p>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 30px; font-size: 1.3em;">
+                            <p><strong>Total 3-Year Gross Income:</strong> ≈ $236,068 CAD</p>
+                            <p><strong>After Taxes (Estimated Net):</strong> ≈ $170,000 - $180,000 CAD</p>
+                            <p style="font-size: 0.9em; margin-top: 15px; color: #ffe6e6;">*Includes base salary + recruitment allowance bonuses</p>
+                        </div>
+                    </div>
+
+                    <div class="total-box">
+                        🎯 Total Realistic Net Savings After 3 Years
+                        <span class="amount">$135,000 - $150,000 CAD</span>
+                        <p style="font-size: 0.6em; margin-top: 10px;">After taxes and maintaining a healthy lifestyle (food, accommodation often provided, essential personal expenses)</p>
+                    </div>
+
+                    <p style="font-size: 1.4em; color: #4de83f; font-weight: bold; text-align: center; margin-top: 20px;">
+                        ✅ Graduate University Completely DEBT-FREE!
+                    </p>
+
+                    <div style="background: #f0f9ff; padding: 25px; border-radius: 12px; border-left: 5px solid #667eea; margin-top: 30px;">
+                        <h3 style="color: #56f558; font-size: 1.8em; margin-bottom: 15px;">💡 Key Benefits:</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Paid from Day One</strong> - $52,044/year starting salary during training</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>$50,000 Recruitment Allowance</strong> - Paid in stages over 6 years</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Free Training & Education</strong> - All medical training expenses covered by CAF</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Professional Credential</strong> - Emergency Medical Responder certification</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Automatic Pay Increases</strong> - Annual pay increments based on experience</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Full Benefits Package</strong> - Medical, dental, vision care, pension plan</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>20 Days Paid Vacation</strong> - Plus additional leave opportunities</li>
+                            <li style="font-size: 1.2em; margin-bottom: 15px; padding-left: 0;">✓ <strong>Food & Accommodation</strong> - Often provided or subsidized</li>
+                        </ul>
+                    </div>
+
+                    <p style="font-size: 1.2em; color: #666; margin-top: 30px; font-style: italic;">
+                        <strong>Data Source:</strong> All salary figures are based on official Canadian Armed Forces pay scales effective April 1, 2025, available at 
+                        <a href="https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/pay/regular.html" target="_blank">canada.ca</a>. 
+                        Recruitment allowance information is from the official CAF Combat Medic career page. Net savings estimates assume aggressive saving habits while maintaining healthy living standards. Actual earnings may vary based on rank advancement speed, deployment opportunities, and individual circumstances.
+                    </p>
+
+                    <p style="font-size: 1.3em; text-align: center; margin-top: 25px; padding: 20px; background: #e0f2fe; border-radius: 10px; color: #0369a1;">
+                        <strong>📚 For further information, please visit the official 
+                        <a href="https://forces.ca/en/career/combat-medic/" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: bold;">Canadian Armed Forces website</a></strong>
+                    </p>
+                    
+                    <a href="pathway.html" class="back-button">← Back to My Pathway</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const emojis = ['💻', '⚖️', '👨‍⚖️', '📊', '🩺', '🎧', '🎶', '🎵', '🍂', '🍁', '🍃', '🩻', '🌉', '🌄', '🌁', '🌆', '🌅', '👮‍♂️', '🎨', '📸', '💥', '🤍', '👨‍🔬', '🥷', '🕸️', '🌙', '✨', '🌟', '⚡️', '🌨️', '❄️', '🫧', '🍷', '🛫', '🚀', '🛸', '🔮', '💊', '🦠', '🧬', '🌡️', '⚗️', '🧪', '🎊', '🎉', '🪩', '📚'];
+        const container = document.getElementById('emoji-container');
+        const emojiElements = [];
+        const followingEmojis = new Map();
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+
+        // Create emojis
+        for (let i = 0; i < 50; i++) {
+            const emoji = document.createElement('div');
+            emoji.className = 'floating';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.top = Math.random() * 100 + '%';
+            emoji.style.fontSize = (Math.random() * 1.5 + 2) + 'rem';
+            emoji.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            
+            const emojiData = {
+                element: emoji,
+                baseX: parseFloat(emoji.style.left),
+                baseY: parseFloat(emoji.style.top),
+                following: false,
+                followStartTime: 0,
+                followDuration: 0,
+                offsetX: 0,
+                offsetY: 0
+            };
+            
+            emojiElements.push(emojiData);
+            container.appendChild(emoji);
+        }
+
+        // Track mouse position
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Calculate spacing offset to prevent overlap
+        function calculateOffset(index, totalFollowing) {
+            const angle = (index / totalFollowing) * Math.PI * 2;
+            const radius = 60 + (index * 15);
+            return {
+                x: Math.cos(angle) * radius,
+                y: Math.sin(angle) * radius
+            };
+        }
+
+        // Animation loop
+        function animate() {
+            const currentTime = Date.now();
+            const followingList = Array.from(followingEmojis.entries()).filter(([_, data]) => data.following);
+            const followingCount = followingList.length;
+
+            emojiElements.forEach((emojiData, index) => {
+                if (!emojiData.following) {
+                    const rect = emojiData.element.getBoundingClientRect();
+                    const emojiCenterX = rect.left + rect.width / 2;
+                    const emojiCenterY = rect.top + rect.height / 2;
+                    const distance = Math.sqrt(Math.pow(mouseX - emojiCenterX, 2) + Math.pow(mouseY - emojiCenterY, 2));
+
+                    if (distance < 150 && followingCount < 10) {
+                        emojiData.following = true;
+                        emojiData.followStartTime = currentTime;
+                        emojiData.followDuration = Math.random() * 6000 + 4000;
+                        emojiData.element.style.animation = 'none';
+                        followingEmojis.set(index, emojiData);
+                    }
+                } else {
+                    const elapsed = currentTime - emojiData.followStartTime;
+                    
+                    if (elapsed > emojiData.followDuration) {
+                        emojiData.following = false;
+                        followingEmojis.delete(index);
+                        emojiData.element.style.left = emojiData.baseX + '%';
+                        emojiData.element.style.top = emojiData.baseY + '%';
+                        emojiData.element.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+                    } else {
+                        const followerIndex = followingList.findIndex(([idx]) => idx === index);
+                        const offset = calculateOffset(followerIndex, followingCount);
+                        
+                        const targetX = ((mouseX + offset.x) / window.innerWidth) * 100;
+                        const targetY = ((mouseY + offset.y) / window.innerHeight) * 100;
+                        const currentX = parseFloat(emojiData.element.style.left);
+                        const currentY = parseFloat(emojiData.element.style.top);
+                        
+                        const smoothing = 0.08;
+                        emojiData.element.style.left = (currentX + (targetX - currentX) * smoothing) + '%';
+                        emojiData.element.style.top = (currentY + (targetY - currentY) * smoothing) + '%';
+                    }
+                }
+            });
+
+            if (followingCount > 10) {
+                const oldest = followingList.reduce((a, b) => a[1].followStartTime < b[1].followStartTime ? a : b);
+                const oldestData = oldest[1];
+                oldestData.following = false;
+                setTimeout(() => {
+                    followingEmojis.delete(oldest[0]);
+                    oldestData.element.style.left = oldestData.baseX + '%';
+                    oldestData.element.style.top = oldestData.baseY + '%';
+                    oldestData.element.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+                }, 3000);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

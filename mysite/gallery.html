@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery | Dariush Bahman</title>
+  <style>
+    :root {
+      --bio: #7cffcb;
+      --chem: #b388ff;
+      --physics: #ff8a65;
+      --code: #00d8ff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(15, 12, 41, 0.85), rgba(48, 43, 99, 0.9)), url('gieve.jpg') center/cover fixed no-repeat;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeIn 1.5s ease-out;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-container {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 30px rgba(0, 216, 255, 0.3);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .profile-container:hover .profile-img {
+      transform: scale(1.1);
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin: 10px 0;
+      background: linear-gradient(90deg, #00d8ff, #b388ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(0, 216, 255, 0.3);
+    }
+
+    .name {
+      font-size: 3.5rem;
+      color: gold;
+      margin: 10px 0;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    .gallery-section {
+      text-align: center;
+      margin: 60px 0;
+    }
+
+    .gallery-title {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      background: linear-gradient(90deg, #ff8a65, #b388ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(255, 138, 101, 0.3);
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .image-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .image-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-container {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .image-card:hover .gallery-img {
+      transform: scale(1.05);
+    }
+
+    .image-title {
+      font-size: 1.5rem;
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    /* Lightbox Styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 216, 255, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      z-index: 1001;
+    }
+
+    .lightbox-close:hover {
+      color: #00d8ff;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    .lightbox-prev, .lightbox-next {
+      color: white;
+      font-size: 50px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-prev:hover, .lightbox-next:hover {
+      color: #00d8ff;
+    }
+
+    .floating {
+      position: absolute;
+      opacity: 0.1;
+      z-index: -1;
+      animation: float 15s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(100px, -100vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      padding: 20px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      .name { font-size: 2.2rem; }
+      .subtitle { font-size: 1.2rem; }
+      .profile-container {
+        width: 120px;
+        height: 120px;
+      }
+      .gallery-title { font-size: 2.2rem; }
+      .image-grid {
+        grid-template-columns: 1fr;
+      }
+      .lightbox-prev, .lightbox-next {
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating elements -->
+  <div class="floating" style="top:10%; left:5%; font-size:3rem;">⚛️</div>
+  <div class="floating" style="top:30%; left:80%; font-size:4rem;">🧬</div>
+  <div class="floating" style="top:70%; left:15%; font-size:5rem;">🔬</div>
+  <div class="floating" style="top:80%; left:70%; font-size:3.5rem;">💻</div>
+
+  <div class="container">
+    <header>
+      <div class="profile-container">
+        <img src="gieve.jpg" alt="Profile" class="profile-img" />
+      </div>
+      <h1>Image Gallery</h1>
+      <div class="name">Dariush Bahman</div>
+      <div class="subtitle">Click on any image to view it larger</div>
+    </header>
+
+    <!-- spacer section for scroll -->
+    <div style="height: 100vh; display: flex; justify-content: center; align-items: center; font-size: 2rem; text-shadow: 0 0 10px cyan;">
+      <h1>Just some Pictures</h1>
+    </div>
+
+    <!-- Gallery section -->
+    <div class="gallery-section">
+      <h2 class="gallery-title">Featured Images</h2>
+      <div class="image-grid">
+        <!-- Image 1 -->
+        <div class="image-card" data-index="0">
+          <div class="image-container">
+            <img src="meinclass.jpg" alt="Mountain Landscape" class="gallery-img" />
+          </div>
+          <h3 class="image-title">Me in chemistry class (don't tell her, but i still hate er so much😆)</h3>
+        </div>
+        
+        <!-- Image 2 -->
+        <div class="image-card" data-index="1">
+          <div class="image-container">
+            <img src="award.jpg" alt="Forest Path" class="gallery-img" />
+          </div>
+          <h3 class="image-title">A school award kind of honour, apparently for all grade 11s who got higher marks in their grade 11 📚🎓📌</h3>
+        </div>
+        
+        <!-- Image 3 -->
+        <div class="image-card" data-index="2">
+          <div class="image-container">
+            <img src="gieve.jpg" alt="Wildlife" class="gallery-img" />
+          </div>
+          <h3 class="image-title">A selfie took when i was grade 10 in Mission secondary School (MSS). I think it was 2023 or maybe 2024</h3>
+        </div>
+        
+        <!-- Image 4 -->
+        <div class="image-card" data-index="3">
+          <div class="image-container">
+            <img src="meinscience10class.png" alt="Urban Architecture" class="gallery-img" />
+          </div>
+          <h3 class="image-title">Here was science 10 in MSS school. (I like the teacher she was so nice. i passed with 92 :)</h3>
+        </div>
+        
+        <!-- Image 5 -->
+        <div class="image-card" data-index="4">
+          <div class="image-container">
+            <img src="science10.JPG" alt="Waterfall" class="gallery-img" />
+          </div>
+          <h3 class="image-title">Still Science 10</h3>
+        </div>
+        <p style="color: #47f13b;">lets come out of school :)</p>
+        <!-- Image 6 -->
+        <div class="image-card" data-index="5">
+          <div class="image-container">
+            <img src="IMG_2935.jpg" alt="Beach Sunset" class="gallery-img" />
+          </div>
+          <h3 class="image-title">A beautiful image of a black hole 🕳️</h3>
+        </div>
+        
+        <!-- Image 7 -->
+        <div class="image-card" data-index="6">
+          <div class="image-container">
+            <img src="IMG_2936.jpg" alt="City Lights" class="gallery-img" />
+          </div>
+          <h3 class="image-title">The Doomsday 💀</h3>
+        </div>
+        
+        <!-- Image 8 -->
+        <div class="image-card" data-index="7">
+          <div class="image-container">
+            <img src="IMG_2974.jpg" alt="Winter Wonderland" class="gallery-img" />
+          </div>
+          <h3 class="image-title">An imaginary night and sky</h3>
+        </div>
+        
+        <!-- Image 9 -->
+        <div class="image-card" data-index="8">
+          <div class="image-container">
+            <img src="LutDesert.jpg" alt="Desert Dunes" class="gallery-img" />
+          </div>
+          <h3 class="image-title">The Lut Desert (Dasht-e Lūt) is a vast, hyper-arid salt desert in eastern Iran, famous as one of the hottest places on Earth, with recorded land surface temperatures exceeding 70°C (158°F). It features spectacular wind-carved formations called yardangs, massive sand dunes, and a stark, Mars-like landscape, earning it UNESCO World Heritage status for its unique geology and extreme climate shaped by powerful winds and intense heat. <a href="https://www.google.com/search?q=lut+desert&hl=en&biw=1440&bih=812&sca_esv=0a4d36ace9aedeff&sxsrf=AE3TifPYuCjeVhA1gSi3fsX0LT8PITch1A%3A1766988759939&ei=1xtSaY2KOYD40PEP5aDBkQk&ved=0ahUKEwjN0e6KkuKRAxUAPDQIHWVQMJIQ4dUDCBE&uact=5&oq=lut+desert&gs_lp=Egxnd3Mtd2l6LXNlcnAiCmx1dCBkZXNlcnQyChAjGMkCGPAFGCcyCxAAGIAEGIoFGJECMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgARI7xlQpQRYrBhwAXgBkAEAmAFtoAGzBaoBAzkuMbgBA8gBAPgBAZgCC6ACkAaoAhPCAgcQIxjqAhgnwgINECMYyQIY8AUY6gIYJ8ICDRAjGPAFGMkCGOoCGCfCAhYQABiABBiKBRhDGOcGGOoCGLQC2AEBwgIZEC4YgAQYigUYQxjnBhjIAxjqAhi0AtgBAcICHxAuGIAEGIoFGEMY5wYYxwEYrwEYyAMY6gIYtALYAQHCAgcQIxjJAhgnwgIEECMYJ8ICBxAjGPAFGCfCAgQQLhgnwgILEAAYgAQYsQMYgwHCAhEQLhiABBixAxiDARjHARjRA8ICChAAGIAEGIoFGEPCAggQABiABBixA8ICCxAuGIAEGLEDGIMBwgILEC4YkQIYgAQYigXCAgoQLhiABBiKBRhDwgIFEC4YgATCAgoQIxjwBRjJAhgnwgINEC4YQxixAxiABBiKBcICCxAuGIMBGLEDGIAEwgIEEAAYA5gDDboGBggBEAEYAZIHBDEwLjGgB8xmsgcDOS4xuAeDBsIHBTItOS4yyAdKgAgB&sclient=gws-wiz-serp#sv=CBASjxEK5hAKBtrZ29IPABLbEAr9Agr6ArrZ29IP8wIKKWh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL0Rhc2h0LWVfTHV0EglXaWtpcGVkaWEatgJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUJ3QUFBQWNDQUFBQUFCWFpvQklBQUFBbmtsRVFWUjRBZVROSVFpRFFBQkc0Yit1MTdYMWFGNlBLM1lFTzlpTUpxUFZhdTgyeTRGZ01lelMwb1ZMaHFzSHRyY3FlcXpEWHYzQ0V6LzZMNHlUdFpNM2RuSG1QVHRqelhaQVhLWVZvNGFna1UyR0kyTGxvYzZKRGV6MStmbHN3TXUxRVFaM3hsRTdsSzhlS0RranR3RStjckJNVit3ZXNLbUNpaXNHR2VwWklmUUpwTWo5U05iMk1ZV3JDaGpWa1VMdUN5Q2ZSdnNkbUJpZXlRUUFzb0RrLzlyeWhGTUFBQUFBU1VWT1JLNUNZSUk9IAE4AQriAQrfAdLZ29IP2AEKF0Rhc2h0LWUgTHV0IC0gV2lraXBlZGlhEilodHRwczovL2VuLndpa2lwZWRpYS5vcmcvd2lraS9EYXNodC1lX0x1dBqRAURhc2h0LWUgTHV0IGFsc28ga25vd24gYXMgTmFtYWt6YXItZSBTaGFoZGFkIGFuZCB3aWRlbHkgcmVmZXJyZWQgdG8gYXMgdGhlIEx1dCBEZXNlcnQgaXMgYSBzYWx0IGRlc2VydCBsb2NhdGVkIGluIHRoZSBwcm92aW5jZXMgb2YgS2VybWFuIGFuZCAuLi4K7AYK6QbC2dvSD-IGEhdEYXNodC1lIEx1dCAtIFdpa2lwZWRpYRrSAgopaHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvRGFzaHQtZV9MdXQSC0Rhc2h0LWUgTHV0GpEBRGFzaHQtZSBMdXQgYWxzbyBrbm93biBhcyBOYW1ha3phci1lIFNoYWhkYWQgYW5kIHdpZGVseSByZWZlcnJlZCB0byBhcyB0aGUgTHV0IERlc2VydCBpcyBhIHNhbHQgZGVzZXJ0IGxvY2F0ZWQgaW4gdGhlIHByb3ZpbmNlcyBvZiBLZXJtYW4gYW5kIC4uLiABKgJlbjICQ0E6HCoabWFkYW5vbnltb3VzMDAyMEBnbWFpbC5jb21CHy9zP3RibT1tYXAmZ3Nfcmk9bWFwcyZzdWdnZXN0PXBKMEFJa0VIb3BjSDVqRnZlcEFRempCLTBPVWFvWGdWNnFkQVE6MTc2Njk4ODg5MjI4MlIJV2lraXBlZGlhUkYYBSoXRGFzaHQtZSBMdXQgLSBXaWtpcGVkaWE6KWh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL0Rhc2h0LWVfTHV0ckAKKWh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL0Rhc2h0LWVfTHV0KCMyEVNvdXJjZTogV2lraXBlZGlheucCGhdEYXNodC1lIEx1dCAtIFdpa2lwZWRpYSIWd2VicmVzdWx0X1p3bVMwcDU1SWFFSjABYO6PBmoKTVNBRiAtIFNSUHKVAqoBEFdFQl9SRVNVTFRfSU5ORVKyATcKKWh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL0Rhc2h0LWVfTHV0EgZGSUxURVIYACAB4gHEAQqdAURhc2h0LWUgTHV0IGFsc28ga25vd24gYXMgTmFtYWt6YXItZSBTaGFoZGFkIGFuZCB3aWRlbHkgcmVmZXJyZWQgdG8gYXMgdGhlIEx1dCBEZXNlcnQgaXMgYSA8Yj5zYWx0IGRlc2VydDwvYj4gbG9jYXRlZCBpbiB0aGUgcHJvdmluY2VzIG9mIEtlcm1hbiBhbmQmbmJzcDsuLi4SHkRhc2h0LWUgPGI-THV0PC9iPiAtIFdpa2lwZWRpYRgAIASgAWLAAQHgAQHoAQEKhAUKgQXK2dvSD_oEEtUEItIEL3NlYXJjaC9hYm91dC10aGlzLXJlc3VsdD9vcmlnaW49d3d3Lmdvb2dsZS5jb20mY3M9MSZyZXE9Q2lsb2RIUndjem92TDJWdUxuZHBhMmx3WldScFlTNXZjbWN2ZDJscmFTOUVZWE5vZEMxbFgweDFkQklFR2dJSUFCckpBaElDQ0FFYUFnZ0JJZ0FxQURJR0NBTVNBbU5oT2dCQ0JBZ0JFQUJLQUZvQWNnQjZBSUpBb1FJSUFCQUFHQUFnQUNvVUNnTnNkWFFWSzZLY1FCb0lhWFk3Y0R0c2RYUXFGZ29HWkdWelpYSjBGVlF2TUVBYUIyUmxjMlZ5ZEhNeUtXaDBkSEJ6T2k4dlpXNHVkMmxyYVhCbFpHbGhMbTl5Wnk5M2FXdHBMMFJoYzJoMExXVmZUSFYwT2g1RVlYTm9kQzFsSUR4aVBreDFkRHd2WWo0Z0xTQlhhV3RwY0dWa2FXRkNuUUZFWVhOb2RDMWxJRXgxZENCaGJITnZJR3R1YjNkdUlHRnpJRTVoYldGcmVtRnlMV1VnVTJoaGFHUmhaQ0JoYm1RZ2QybGtaV3g1SUhKbFptVnljbVZrSUhSdklHRnpJSFJvWlNCTWRYUWdSR1Z6WlhKMElHbHpJR0VnUEdJLWMyRnNkQ0JrWlhObGNuUThMMkktSUd4dlkyRjBaV1FnYVc0Z2RHaGxJSEJ5YjNacGJtTmxjeUJ2WmlCTFpYSnRZVzRnWVc1a0ptNWljM0E3TGk0dUlnSVFBVWdCV0FCb0FBJmhsPWVuLUNBJmdsPUNBGhZodHRwczovL3d3dy5nb29nbGUuY29tWgBgAWgBcAB4ABIkYXRyaXRlbS1fV3h4U2FZYlJPT0hCMFBFUG44S1hnUTBfMTc3GC8gqIudpQkwAg" style="color: #0cdac9;">more info</a></h3>
+        </div>
+        
+        <!-- Image 10 -->
+        <div class="image-card" data-index="9">
+          <div class="image-container">
+            <img src="prspolis.jpg" alt="Northern Lights" class="gallery-img" />
+          </div>
+          <h3 class="image-title">The magnificent ruins of an ancient ceremonial capital of the Achaemenid Persian Empire in modern-day Iran, founded by Darius I around 518 BC, known for its grand palaces and intricate reliefs symbolizing imperial power, which was famously sacked by Alexander the Great; it's also the title of Marjane Satrapi's autobiographical graphic novel and film about growing up during the Iranian Revolution.  📜 <a href="https://share.google/AHwnByssvJwngXvIj" style="color: #0cdac9;">more info</a></h3>
+        </div>
+
+        <!-- Mine 11 -->
+                <div class="image-card" data-index="8">
+          <div class="image-container">
+            <img src="thegreatpyramidofgiza.jpeg" alt="Desert Dunes" class="gallery-img" />
+          </div>
+          <h3 class="image-title">The Great Pyramid of Giza. a location in Egypt famous for its massive ancient pyramids and Sphinx, built as tombs for Pharaohs like Khufu (Cheops), Khafre (Chephren), and Menkaure (Mycerinus) during Egypt's Old Kingdom (around 4th Dynasty, c. 2600-2500 BC). <a href="https://share.google/AHwnByssvJwngXvIj" style="color: #0cdac9;">more info</a></h3>
+        </div>
+      </div>
+    </div>
+<button style="display: block; margin: 30px auto; padding: 15px 35px; background: linear-gradient(135deg, rgba(0,150,255,0.3), rgba(0,255,255,0.3)); color: white; text-decoration: none; border-radius: 50px; border: 2px solid rgba(0,255,255,0.6); font-size: 1.1rem; font-weight: 600; text-shadow: 0 0 10px rgba(0,255,255,0.5); box-shadow: 0 0 20px rgba(0,255,255,0.4); transition: all 0.3s ease; backdrop-filter: blur(10px); cursor: pointer;" onmouseover="this.style.animation='bounce 0.5s infinite'; this.style.background='linear-gradient(135deg, rgba(0,150,255,0.5), rgba(0,255,255,0.5))'; this.style.boxShadow='0 0 35px rgba(0,255,255,0.7)'; this.style.borderColor='rgba(0,255,255,0.9)';" onmouseout="this.style.animation='none'; this.style.background='linear-gradient(135deg, rgba(0,150,255,0.3), rgba(0,255,255,0.3))'; this.style.boxShadow='0 0 20px rgba(0,255,255,0.4)'; this.style.borderColor='rgba(0,255,255,0.6)';" onclick="window.location.href='Dariush.html'">Back To MinePage</button>
+
+  <style>
+          @keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+      }
+     </style>
+
+    <footer>
+      <p>© 2023 Image Gallery | Dariush Bahman</p>
+    </footer>
+  </div>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <div class="lightbox-nav">
+      <div class="lightbox-prev" id="lightbox-prev">&#10094;</div>
+      <div class="lightbox-next" id="lightbox-next">&#10095;</div>
+    </div>
+    <img class="lightbox-content" id="lightbox-img" alt="Lightbox image" />
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const imageCards = document.querySelectorAll('.image-card');
+      
+      let currentIndex = 0;
+      const images = Array.from(imageCards).map(card => ({
+        src: card.querySelector('img').src,
+        alt: card.querySelector('img').alt
+      }));
+
+      // Open lightbox when clicking on an image card
+      imageCards.forEach(card => {
+        card.addEventListener('click', function() {
+          currentIndex = parseInt(this.getAttribute('data-index'));
+          updateLightboxImage();
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+      });
+
+      // Close lightbox
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Navigation
+      lightboxPrev.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigate(-1);
+      });
+
+      lightboxNext.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigate(1);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('active')) return;
+        
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
+      });
+
+      function updateLightboxImage() {
+        lightboxImg.src = images[currentIndex].src;
+        lightboxImg.alt = images[currentIndex].alt;
+      }
+
+      function navigate(direction) {
+        currentIndex += direction;
+        
+        // Loop around if at the beginning or end
+        if (currentIndex < 0) currentIndex = images.length - 1;
+        if (currentIndex >= images.length) currentIndex = 0;
+        
+        updateLightboxImage();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto'; // Re-enable scrolling
+      }
+    });
+  </script>
+</body>
+</html>

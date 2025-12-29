@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why I'm Taking a Gap Year</title>
+    <style>
+        /* Reset all default browser styles to ensure consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Main body styling with background image and gradient overlay */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(15, 12, 41, 0.85), rgba(48, 43, 99, 0.9)), url('gieve.jpg') center/cover fixed no-repeat;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Container that holds the slide centered on screen */
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* The single slide styling */
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* H2 headings on slide with purple color and bottom border */
+        .slide h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        /* Content wrapper for text layout */
+        .content-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex: 1;
+            margin-top: 10px;
+        }
+
+        /* Text content area */
+        .text-content {
+            flex: 1;
+        }
+
+        /* Remove default list styling */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* List item styling with custom checkmark bullet */
+        li {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Custom checkmark bullet before each list item */
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        /* Paragraph styling */
+        p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Bold text emphasis */
+        strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Small floating image - SAME SHAPE */
+        .floating-img {
+            width: 60px; 
+            height: auto; 
+            border-radius: 15px;
+            object-fit: contain; 
+            vertical-align: middle; 
+            animation: float 3s ease-in-out infinite; 
+            margin-left: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .floating-img:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        /* Modal overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* Modal image */
+        .modal-img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Close button */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #667eea;
+        }
+
+        /* Back button styling - SMALLER AND BETTER SHAPE */
+        .back-button {
+            display: inline-block;
+            margin: 30px auto 0;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            width: fit-content;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        /* Floating emojis */
+        .floating {
+            position: fixed;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+            transition: all 0.3s ease-out;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -30px) rotate(90deg); }
+            50% { transform: translate(-20px, 20px) rotate(180deg); }
+            75% { transform: translate(40px, 10px) rotate(270deg); }
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 25px;
+                height: 90vh;
+            }
+            
+            .slide h2 {
+                font-size: 2em;
+            }
+            
+            li {
+                font-size: 1.2em;
+            }
+
+            .close-btn {
+                top: 10px;
+                right: 20px;
+                font-size: 40px;
+            }
+
+            .back-button {
+                padding: 8px 25px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements -->
+    <div id="emoji-container"></div>
+
+    <div class="presentation-container">
+        <div class="slide">
+            <h2>Why I'm Taking a Gap Year <img src="me.jpg" class="floating-img" id="profileImg"></h2>
+
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p style="font-size: 1.4em; line-height: 2; color: #333;">
+                         gaining real emergency experience for 3 years will make my profile a lot stronger than someone who just finished a Bachelor of Science in Biology (BSc Biology). A strong profile is so important for medical school, because according to those who finished medical school (actual Canadian doctors), they said "Getting into medical school was actually a lot harder than studying in medical school." We emphasized that before applying for medical school, make sure you obtain a powerful and strong profile because getting into medical school is so competitive. This is actually the main reason why I want to join CAF (Canadian Armed Forces) as a medic before getting into university and studying a Bachelor of Science in Biology.
+                    </p>
+                    <br>
+                    <p>
+                        There are also a couple more reasons, as well as financial needs, and physical & mental health, Interests and more. I want to build a stronger body. Exercise and fitness will help me build a stronger body and have clear mental health. I have never taken any loans in my life, and I don't like getting student loans. I want to make some money before studying BSc Biology so I don't get into financial trouble during undergraduate studies. I like serving my community weither thtough becoming a doctor or even as a soldier. i think the term "Medic" after high school for a minimum 3 years will help me build stronger body, stronger profile, shaping my skills and more. </p>
+                        <br>
+                        <p>According to <a href="https://forces.ca/en/career/combat-medic/">Canadian Armed Force (CAF)</a>, in this field, they will teach us as "medics" many things that well be so benefical for me in present and in my future. During medical school, trainings, residency and even during undergraduate. Those things will also be helpful in my life too. Having those kind of skills or things they will teach me before working as a "Medic" is vital task.
+                        <br>
+                        <p>According to <a href="https://forces.ca/en/career/combat-medic/">CAF</a>, Things they will teach us (medics) are including:</p>
+                        <br>
+                        <p>* Cardiopulmonary resuscitation (CPR)</p>
+                        <br>
+                        <p>* Patient Care: Screening patients, taking medical histories, administering diagnostic procedures, and implementing patient care plans.</p>
+                        <br>
+                        <p>* Life Support: Administering medications and continuous infusions, managing airways, and assisting with minor surgical procedures.</p>
+                        <br>
+                        <p>* Trauma/Field Medicine: Treating casualties in an operational and Chemical, Biological, Radiological, Nuclear, and Explosive (CBRNE) environment, including managing massive hemorrhage using tourniquets and wound packing.</p>
+                        <br>
+                        <p>* Logistics & Operations: Maintaining medical supplies and equipment, setting up deployed medical facilities, and recovering/transporting casualties from the point of injury.</p>
+                        <br>
+                        <p>* Instruction: The ability to instruct other soldiers on Combat First Aid and Tactical Combat Casualty Care (TCCC).</p>
+                        <br>
+                        <p>And many other things that i cannot list them. If you are curious, please take the time and check it yourself and <a href="https://forces.ca/en/career/combat-medic/">Canadian Armed Force medic duties & requirements.</a></p>
+                        <p>A Combat Medic has the following primary duties:</p>
+
+                        <ul>
+                         <li>Provide initial care for patients;</li>
+                         <li>Provide basic and moderate life support care independently and as a part of a multidisciplinary team;</li>
+                         <li>Administer lifesaving interventions and treatments to trauma casualties;</li>
+                         <li>Interview and record patient medical histories;</li>
+                         <li>Instruct soldiers on Combat First Aid and Tactical Combat Casualty Care;</li>
+                         <li>Manage soldier&rsquo;s medical readiness, supplies and equipment;</li>
+                         <li>Administer intravenous therapy;</li>
+                         <li>Take and monitor patients&rsquo; vital signs;</li>
+                         <li>Administer and dispense some medications in accordance with their scope of practice;</li>
+                         <li>Provide medical support during environmental operations;</li>
+                         <li>Recover casualties from the point of injury and transport them to the next level of care;</li>
+                         <li>Participate in rescues from crashed vehicles, tanks and damaged buildings;</li>
+                         <li>Give basic advice on disease prevention, hygiene and sanitation;</li>
+                         <li>Perform specific environmental health and preventive medicine duties;</li>
+                         <li>Collect specimens and perform basic laboratory procedures;</li>
+                         <li>Operate and maintain medical and life-support equipment;</li>
+                         <li>Perform electrocardiograms and audiograms;</li>
+                         <li>Initiate, maintain and distribute medical records, documents, reports and returns; and</li>
+                         <li>Maintain, replenish and account for general and medical supplies.</li>
+                         </ul>
+		
+                    </p>
+                    
+                    <a href="pathway.html" class="back-button">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <img src="me.jpg" class="modal-img" id="modalImg">
+    </div>
+
+    <script>
+        const emojis = ['💻', '⚖️', '👨‍⚖️', '📊', '🩺', '🎧', '🎶', '🎵', '🍂', '🍁', '🍃', '🩻', '🌉', '🌄', '🌁', '🌆', '🌅', '👮‍♂️', '🎨', '📸', '💥', '🤍', '👨‍🔬', '🥷', '🕸️', '🌙', '✨', '🌟', '⚡️', '🌨️', '❄️', '🫧', '🍷', '🛫', '🚀', '🛸', '🔮', '💊', '🦠', '🧬', '🌡️', '⚗️', '🧪', '🎊', '🎉', '🪩', '📚'];
+        const container = document.getElementById('emoji-container');
+        const emojiElements = [];
+        const followingEmojis = new Map();
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+
+        // Create emojis
+        for (let i = 0; i < 50; i++) {
+            const emoji = document.createElement('div');
+            emoji.className = 'floating';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.top = Math.random() * 100 + '%';
+            emoji.style.fontSize = (Math.random() * 1.5 + 2) + 'rem';
+            emoji.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            
+            const emojiData = {
+                element: emoji,
+                baseX: parseFloat(emoji.style.left),
+                baseY: parseFloat(emoji.style.top),
+                following: false,
+                followStartTime: 0,
+                followDuration: 0,
+                offsetX: 0,
+                offsetY: 0
+            };
+            
+            emojiElements.push(emojiData);
+            container.appendChild(emoji);
+        }
+
+        // Track mouse position
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Calculate spacing offset to prevent overlap
+        function calculateOffset(index, totalFollowing) {
+            const angle = (index / totalFollowing) * Math.PI * 2;
+            const radius = 60 + (index * 15);
+            return {
+                x: Math.cos(angle) * radius,
+                y: Math.sin(angle) * radius
+            };
+        }
+
+        // Animation loop
+        function animate() {
+            const currentTime = Date.now();
+            const followingList = Array.from(followingEmojis.entries()).filter(([_, data]) => data.following);
+            const followingCount = followingList.length;
+
+            emojiElements.forEach((emojiData, index) => {
+                if (!emojiData.following) {
+                    const rect = emojiData.element.getBoundingClientRect();
+                    const emojiCenterX = rect.left + rect.width / 2;
+                    const emojiCenterY = rect.top + rect.height / 2;
+                    const distance = Math.sqrt(Math.pow(mouseX - emojiCenterX, 2) + Math.pow(mouseY - emojiCenterY, 2));
+
+                    if (distance < 150 && followingCount < 10) {
+                        emojiData.following = true;
+                        emojiData.followStartTime = currentTime;
+                        emojiData.followDuration = Math.random() * 6000 + 4000;
+                        emojiData.element.style.animation = 'none';
+                        followingEmojis.set(index, emojiData);
+                    }
+                } else {
+                    const elapsed = currentTime - emojiData.followStartTime;
+                    
+                    if (elapsed > emojiData.followDuration) {
+                        emojiData.following = false;
+                        followingEmojis.delete(index);
+                        emojiData.element.style.left = emojiData.baseX + '%';
+                        emojiData.element.style.top = emojiData.baseY + '%';
+                        emojiData.element.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+                    } else {
+                        const followerIndex = followingList.findIndex(([idx]) => idx === index);
+                        const offset = calculateOffset(followerIndex, followingCount);
+                        
+                        const targetX = ((mouseX + offset.x) / window.innerWidth) * 100;
+                        const targetY = ((mouseY + offset.y) / window.innerHeight) * 100;
+                        const currentX = parseFloat(emojiData.element.style.left);
+                        const currentY = parseFloat(emojiData.element.style.top);
+                        
+                        const smoothing = 0.08;
+                        emojiData.element.style.left = (currentX + (targetX - currentX) * smoothing) + '%';
+                        emojiData.element.style.top = (currentY + (targetY - currentY) * smoothing) + '%';
+                    }
+                }
+            });
+
+            if (followingCount > 10) {
+                const oldest = followingList.reduce((a, b) => a[1].followStartTime < b[1].followStartTime ? a : b);
+                const oldestData = oldest[1];
+                oldestData.following = false;
+                setTimeout(() => {
+                    followingEmojis.delete(oldest[0]);
+                    oldestData.element.style.left = oldestData.baseX + '%';
+                    oldestData.element.style.top = oldestData.baseY + '%';
+                    oldestData.element.style.animation = `drift ${Math.random() * 10 + 15}s infinite ease-in-out`;
+                }, 3000);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Profile image modal functionality
+        const profileImg = document.getElementById('profileImg');
+        const imageModal = document.getElementById('imageModal');
+        const closeBtn = document.getElementById('closeBtn');
+
+        profileImg.addEventListener('click', function() {
+            imageModal.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', function() {
+            imageModal.classList.remove('active');
+        });
+
+        imageModal.addEventListener('click', function(e) {
+            if (e.target === imageModal) {
+                imageModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
